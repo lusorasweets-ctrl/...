@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zeynəb 💛🌹</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,500&family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=Great+Vibes&family=Dancing+Script:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --rose:#e8436a;--rose-light:#f8a5bc;--rose-dark:#8a0030;
+  --gold:#d4a843;--gold2:#f5d580;--gold3:#b8860b;
+  --deep:#0d0008;
+}
+html,body{width:100%;min-height:100%;background:var(--deep);font-family:'Cormorant Garamond',serif;overflow-x:hidden;cursor:none;}
+
+/* CURSOR */
+#cur{position:fixed;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle,#fff8 60%,#e8436a);pointer-events:none;z-index:9999;transform:translate(-50%,-50%);mix-blend-mode:screen;}
+#cur2{position:fixed;width:34px;height:34px;border-radius:50%;border:1.5px solid rgba(232,67,106,.4);pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:left .09s,top .09s;}
+
+/* CANVAS */
+#bgCanvas{position:fixed;inset:0;pointer-events:none;z-index:0;}
+#petalCanvas{position:fixed;inset:0;pointer-events:none;z-index:100;}
+
+/* ORBS */
+.orb{position:fixed;border-radius:50%;pointer-events:none;z-index:0;filter:blur(90px);animation:orbF 9s ease infinite;}
+.o1{width:500px;height:500px;background:#c0104088;top:-180px;left:-180px;opacity:.2;}
+.o2{width:380px;height:380px;background:#d4a84355;bottom:80px;right:-100px;opacity:.18;animation-delay:3s;}
+.o3{width:280px;height:280px;background:#7010c055;top:45%;left:55%;opacity:.14;animation-delay:6s;}
+@keyframes orbF{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(18px,-22px) scale(1.08);}}
+
+/* DECOR ROSES */
+.rbg{position:fixed;font-size:130px;opacity:.03;pointer-events:none;z-index:1;user-select:none;}
+.rtl{top:2%;left:-3%;transform:rotate(-18deg);}
+.rtr{top:8%;right:-3%;transform:rotate(20deg);}
+.rbl{bottom:22%;left:-3%;transform:rotate(12deg);}
+.rbr{bottom:25%;right:-3%;transform:rotate(-15deg);}
+
+/* PAGE */
+.page{position:relative;z-index:10;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:0 18px 0;}
+
+/* HERO */
+.hero{width:100%;max-width:760px;text-align:center;padding-top:56px;animation:fadeD 1.4s ease forwards;opacity:0;}
+@keyframes fadeD{from{opacity:0;transform:translateY(-28px);}to{opacity:1;transform:translateY(0);}}
+
+.sev-label{
+  font-family:'Great Vibes',cursive;
+  font-size:clamp(40px,9vw,76px);
+  background:linear-gradient(90deg,#b8860b,#f5d580,#ffe066,#d4a843,#f5d580,#b8860b);
+  background-size:400% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:goldShine 2.8s linear infinite;
+  display:block;
+  filter:drop-shadow(0 0 22px #d4a84388);
+  letter-spacing:2px;margin-bottom:2px;
+}
+@keyframes goldShine{0%{background-position:0% 50%;}100%{background-position:400% 50%;}}
+
+.name-big{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(58px,14vw,120px);font-weight:900;
+  color:transparent;
+  background:linear-gradient(130deg,#ffd6e0,#e8436a 35%,#d4a843 65%,#ffd6e0);
+  background-size:280% 280%;
+  -webkit-background-clip:text;background-clip:text;
+  animation:nameShimmer 5s ease infinite;
+  line-height:.95;letter-spacing:-3px;
+  filter:drop-shadow(0 2px 32px #e8436a44);
+}
+@keyframes nameShimmer{0%,100%{background-position:0% 60%;}50%{background-position:100% 40%;}}
+
+.tagline{font-family:'Dancing Script',cursive;font-size:clamp(14px,2.8vw,20px);color:rgba(248,165,188,.75);letter-spacing:3px;margin-top:10px;}
+.hearts{display:flex;justify-content:center;gap:16px;margin:18px 0 10px;font-size:24px;}
+.hearts span{animation:hb 1.6s ease infinite;display:inline-block;}
+.hearts span:nth-child(2){animation-delay:.18s;font-size:32px;}
+.hearts span:nth-child(3){animation-delay:.36s;}
+@keyframes hb{0%,100%{transform:scale(1);}50%{transform:scale(1.4);}}
+.gold-line{width:220px;height:1px;margin:14px auto 0;background:linear-gradient(90deg,transparent,#d4a843,#f5d580,#d4a843,transparent);animation:glowLine 2s ease infinite;}
+@keyframes glowLine{0%,100%{opacity:.6;}50%{opacity:1;filter:drop-shadow(0 0 8px #d4a843);}}
+
+/* DATE STRIP */
+.date-strip{width:100%;max-width:760px;display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:28px;opacity:0;animation:fadeD 1.2s .5s ease forwards;}
+.ds-box{background:linear-gradient(135deg,rgba(212,168,67,.13),rgba(232,67,106,.08));border:1px solid rgba(212,168,67,.28);border-radius:20px;padding:18px 26px;text-align:center;flex:1;min-width:140px;transition:box-shadow .35s;}
+.ds-box:hover{box-shadow:0 0 28px rgba(212,168,67,.25);}
+.ds-l{font-family:'Dancing Script',cursive;font-size:13px;color:var(--gold);letter-spacing:2px;margin-bottom:6px;}
+.ds-v{font-family:'Playfair Display',serif;font-size:clamp(16px,3.5vw,24px);color:#fce8a0;}
+
+/* CARDS */
+.cards{width:100%;max-width:760px;display:flex;flex-direction:column;gap:26px;margin-top:32px;}
+.card{background:linear-gradient(135deg,rgba(232,67,106,.07) 0%,rgba(212,168,67,.04) 100%);border:1px solid rgba(232,67,106,.18);border-radius:26px;padding:30px 34px;backdrop-filter:blur(14px);opacity:0;transform:translateY(40px);transition:border-color .4s,box-shadow .4s;}
+.card:hover{border-color:rgba(232,67,106,.42);box-shadow:0 0 50px rgba(232,67,106,.12);}
+.card.vis{animation:rU .75s ease forwards;}
+@keyframes rU{to{opacity:1;transform:translateY(0);}}
+.card-icon{font-size:38px;display:block;margin-bottom:12px;animation:fi 3.2s ease infinite;}
+@keyframes fi{0%,100%{transform:translateY(0);}50%{transform:translateY(-7px);}}
+.card-title{font-family:'Playfair Display',serif;font-size:clamp(19px,3.8vw,27px);font-style:italic;color:var(--rose-light);margin-bottom:10px;}
+.card-text{font-size:clamp(14px,2.1vw,18px);color:rgba(255,228,232,.82);line-height:1.9;font-weight:300;}
+.dr{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-top:12px;}
+.db{background:rgba(232,67,106,.11);border:1px solid rgba(232,67,106,.28);border-radius:16px;padding:14px 22px;text-align:center;flex:1;min-width:130px;}
+.db .dl{font-family:'Dancing Script',cursive;font-size:13px;color:var(--gold);letter-spacing:2px;margin-bottom:5px;}
+.db .dv{font-family:'Playfair Display',serif;font-size:clamp(16px,3.5vw,23px);color:var(--rose-light);}
+.cr{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:14px;}
+.cb{background:rgba(212,168,67,.10);border:1px solid rgba(212,168,67,.30);border-radius:14px;padding:13px 18px;text-align:center;min-width:68px;}
+.cn{font-family:'Playfair Display',serif;font-size:clamp(22px,4.5vw,36px);color:var(--gold);display:block;line-height:1;}
+.cl{font-size:10px;color:rgba(255,215,160,.55);letter-spacing:2px;margin-top:4px;text-transform:uppercase;}
+.letter{font-family:'Dancing Script',cursive;font-size:clamp(16px,2.8vw,22px);color:rgba(255,210,225,.9);line-height:2.1;text-align:center;padding:8px 0;}
+.big-days{font-family:'Playfair Display',serif;font-size:clamp(52px,12vw,96px);font-weight:900;color:transparent;background:linear-gradient(135deg,#d4a843,#ffe066,#d4a843);-webkit-background-clip:text;background-clip:text;text-align:center;line-height:1;display:block;filter:drop-shadow(0 0 20px #d4a84344);}
+.big-days-label{font-family:'Dancing Script',cursive;font-size:clamp(16px,3vw,22px);color:rgba(248,165,188,.75);text-align:center;letter-spacing:3px;display:block;margin-top:4px;}
+
+/* SIGNATURE */
+.sev-signature{margin-top:60px;text-align:center;opacity:0;animation:fadeD 2s 2.5s ease forwards;padding-bottom:40px;}
+.sev-big{font-family:'Great Vibes',cursive;font-size:clamp(44px,10vw,88px);background:linear-gradient(90deg,#b8860b,#f5d580,#ffe066,#d4a843,#f5d580,#b8860b);background-size:400% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:goldShine 2.5s linear infinite;display:block;filter:drop-shadow(0 0 28px #d4a84366);}
+.sev-sub{font-size:13px;color:rgba(255,180,200,.45);letter-spacing:5px;margin-top:6px;text-transform:uppercase;}
+
+/* ══ WAVE GAME ══ */
+.wave-section{width:100%;background:linear-gradient(180deg,var(--deep) 0%,#050018 50%,#000 100%);padding:50px 0 0;position:relative;overflow:hidden;}
+.wave-title{font-family:'Playfair Display',serif;font-size:clamp(22px,5vw,36px);color:transparent;background:linear-gradient(90deg,#d4a843,#f5d580,#ffe066,#d4a843);background-size:300%;-webkit-background-clip:text;background-clip:text;animation:goldShine 3s linear infinite;text-align:center;letter-spacing:3px;margin-bottom:6px;font-style:italic;}
+.wave-sub{font-family:'Dancing Script',cursive;font-size:clamp(13px,2.5vw,18px);color:rgba(248,165,188,.6);text-align:center;letter-spacing:2px;margin-bottom:20px;}
+.wave-ui{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:0 18px 14px;align-items:center;}
+.wave-ui select,.wave-ui button{background:rgba(212,168,67,.12);border:1px solid rgba(212,168,67,.35);color:#f5d580;font-family:'Cormorant Garamond',serif;font-size:15px;border-radius:10px;padding:8px 16px;cursor:pointer;outline:none;transition:background .3s,box-shadow .3s;-webkit-appearance:none;}
+.wave-ui button:hover,.wave-ui select:hover{background:rgba(212,168,67,.25);box-shadow:0 0 14px #d4a84344;}
+.wave-ui .abtn{background:rgba(212,168,67,.32)!important;box-shadow:0 0 20px #d4a84366!important;}
+#scoreWrap{font-family:'Playfair Display',serif;font-size:17px;color:#f5d580;text-align:center;padding:4px 0 10px;letter-spacing:2px;}
+#waveCanvas{display:block;width:100%;touch-action:none;}
+.wave-footer{text-align:center;padding:18px 0 34px;font-family:'Dancing Script',cursive;font-size:clamp(14px,2.8vw,20px);color:rgba(212,168,67,.5);letter-spacing:2px;}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="cur2"></div>
+<canvas id="bgCanvas"></canvas>
+<canvas id="petalCanvas"></canvas>
+<div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+<div class="rbg rtl">🌹</div><div class="rbg rtr">🌸</div><div class="rbg rbl">🌷</div><div class="rbg rbr">🌹</div>
+
+<div class="page">
+
+  <div class="hero">
+    <span class="sev-label">Sevgilim</span>
+    <div class="name-big">Zeynəb</div>
+    <div class="tagline">sənin üçün yaradıldı · hər vaxt</div>
+    <div class="hearts"><span>💗</span><span>🌹</span><span>💗</span></div>
+    <div class="gold-line"></div>
+  </div>
+
+  <div class="date-strip">
+    <div class="ds-box"><div class="ds-l">Tanış olduq</div><div class="ds-v">03 · 04 · 2026</div></div>
+    <div class="ds-box"><div class="ds-l">Platform</div><div class="ds-v">Instagram 📸</div></div>
+    <div class="ds-box"><div class="ds-l">Doğum tarixi</div><div class="ds-v">04 · 04 · 2009</div></div>
+  </div>
+
+  <div class="cards">
+
+    <div class="card" id="c1">
+      <span class="card-icon">🌹</span>
+      <div class="card-title">Birlikdə keçirdiyimiz günlər</div>
+      <span class="big-days" id="bigDays">02</span>
+      <span class="big-days-label">GÜN BİRLİKDƏYİK 💕</span>
+      <div class="cr" id="dsSince" style="margin-top:18px;"></div>
+      <div class="card-text" style="margin-top:16px;text-align:center;font-style:italic;">"2 gün keçdi... hər saniyə dəyərlidir. 💕"</div>
+    </div>
+
+    <div class="card" id="c2">
+      <span class="card-icon">🎂</span>
+      <div class="card-title">Doğum Günün Mübarək, Sevgilim!</div>
+      <div class="dr">
+        <div class="db"><div class="dl">Doğum tarixi</div><div class="dv">04 · 04 · 2009</div></div>
+        <div class="db"><div class="dl">Yaşı</div><div class="dv" id="ageBox">17 🎉</div></div>
+      </div>
+      <div id="bdCnt" style="margin-top:16px;"></div>
+      <div class="card-text" style="margin-top:14px;">Həyata gəldiyin gün bu dünya bir az daha gözəlləşdi. Sən çox xüsusi birisisən, Zeynəb. 🌷</div>
+    </div>
+
+    <div class="card" id="c3">
+      <span class="card-icon">✨</span>
+      <div class="card-title">Sənə yazdıqlarım</div>
+      <div class="letter" id="letterTxt"></div>
+    </div>
+
+    <div class="card" id="c4">
+      <span class="card-icon">💌</span>
+      <div class="card-title">Bizim hekayəmiz</div>
+      <div class="card-text">O gün sadə bir gün kimi görünürdü — amma sən gəldin, Instagram-da bir mesajla hər şey dəyişdi. Bəzən həyatın ən gözəl hissəsi ən gözlənilməz anda başlayır. Sənin adını ilk dəfə oxuduğumda ürəyim bir az daha sürətli döydü... 🌸</div>
+    </div>
+
+  </div>
+
+  <div class="sev-signature">
+    <span class="sev-big">Sevgilim Zeynəb 🌹</span>
+    <div class="sev-sub">həmişəlik · qəlbimdəsən</div>
+  </div>
+
+</div>
+
+<!-- ══ COLOUR WAVE GAME ══ -->
+<div class="wave-section">
+  <div class="wave-title">🌊 Rəng Dalğası Oyunu</div>
+  <div class="wave-sub">Klikla, toxun — rənglər axsın!</div>
+  <div class="wave-ui">
+    <select id="waveMode">
+      <option value="ripple">Dalğa 🌊</option>
+      <option value="firework">Atəşfəşan 🎆</option>
+      <option value="spiral">Spiral 🌀</option>
+      <option value="heart">Ürək ❤️</option>
+      <option value="rain">Yağış 🌧️</option>
+    </select>
+    <button id="clearBtn">Təmizlə 🧹</button>
+    <button id="autoBtn">Avtomatik ✨</button>
+    <button id="rainbowBtn">Göy qurşağı 🌈</button>
+    <button id="loveBtn">Sevgi 💕</button>
+  </div>
+  <div id="scoreWrap">Toxunmalar: <span id="touchCount">0</span> &nbsp;·&nbsp; Combo: <span id="comboCount">0</span></div>
+  <canvas id="waveCanvas"></canvas>
+  <div class="wave-footer">❤️ &nbsp; Zeynəb üçün yaradıldı &nbsp; ❤️</div>
+</div>
+
+<script>
+// ══ CURSOR ══
+const cur=document.getElementById('cur'),cur2=document.getElementById('cur2');
+let mx=0,my=0,cx2=0,cy2=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+setInterval(()=>{cx2+=(mx-cx2)*.16;cy2+=(my-cy2)*.16;cur2.style.left=cx2+'px';cur2.style.top=cy2+'px';},16);
+
+// ══ STARS ══
+const bgC=document.getElementById('bgCanvas'),bgX=bgC.getContext('2d');
+let stars=[];
+function initStars(){bgC.width=window.innerWidth;bgC.height=window.innerHeight;stars=[];for(let i=0;i<200;i++)stars.push({x:Math.random()*bgC.width,y:Math.random()*bgC.height,r:Math.random()*1.5+.2,tw:Math.random()*Math.PI*2,sp:.008+Math.random()*.025,c:['255,200,220','255,230,160','200,180,255'][~~(Math.random()*3)]});}
+function drawStars(){bgX.clearRect(0,0,bgC.width,bgC.height);for(const s of stars){s.tw+=s.sp;const a=.15+.55*Math.sin(s.tw);bgX.beginPath();bgX.arc(s.x,s.y,s.r,0,Math.PI*2);bgX.fillStyle=`rgba(${s.c},${a})`;bgX.fill();}requestAnimationFrame(drawStars);}
+window.addEventListener('resize',initStars);initStars();drawStars();
+
+// ══ PETALS ══
+const pc=document.getElementById('petalCanvas'),pX=pc.getContext('2d');
+function rPC(){pc.width=window.innerWidth;pc.height=window.innerHeight;}
+rPC();window.addEventListener('resize',rPC);
+const EM=['🌸','🌹','💗','🌷','✨','💕','🌺','💖','🫧','🌼','💝'];
+let petals=[];
+function spawnP(x,y,n=14){for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,sp=1.5+Math.random()*4.5;petals.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-2.5,e:EM[~~(Math.random()*EM.length)],life:1,dec:.010+Math.random()*.016,sz:16+Math.random()*22,rot:Math.random()*Math.PI*2,rotV:(Math.random()-.5)*.13});}}
+let at=0;
+function drawPetals(){pX.clearRect(0,0,pc.width,pc.height);at++;if(at%28===0)spawnP(Math.random()*pc.width,-20,2);for(let i=petals.length-1;i>=0;i--){const p=petals[i];p.x+=p.vx;p.y+=p.vy;p.vy+=.07;p.vx*=.99;p.rot+=p.rotV;p.life-=p.dec;if(p.life<=0){petals.splice(i,1);continue;}pX.save();pX.globalAlpha=p.life;pX.translate(p.x,p.y);pX.rotate(p.rot);pX.font=`${p.sz}px serif`;pX.textAlign='center';pX.textBaseline='middle';pX.fillText(p.e,0,0);pX.restore();}requestAnimationFrame(drawPetals);}
+drawPetals();
+document.addEventListener('click',e=>spawnP(e.clientX,e.clientY,16));
+document.addEventListener('touchstart',e=>{for(const t of e.touches)spawnP(t.clientX,t.clientY,10);},{passive:true});
+let lastT=0;document.addEventListener('mousemove',e=>{const n=Date.now();if(n-lastT>100){spawnP(e.clientX,e.clientY,2);lastT=n;}});
+
+// ══ SCROLL CARDS ══
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');obs.unobserve(e.target);}});},{threshold:.13});
+document.querySelectorAll('.card').forEach((c,i)=>{c.style.animationDelay=(i*.14)+'s';obs.observe(c);});
+
+// ══ DATES ══
+const today=new Date();
+// Tanış olduqdan 2 gün keçib — bugündən 2 gün əvvəl
+const meetDate=new Date(today.getFullYear(),today.getMonth(),today.getDate()-2);
+const birthDate=new Date('2009-04-04');
+let age=today.getFullYear()-birthDate.getFullYear();
+const md=today.getMonth()-birthDate.getMonth();
+if(md<0||(md===0&&today.getDate()<birthDate.getDate()))age--;
+document.getElementById('ageBox').textContent=age+' 🎉';
+
+function updateDs(){
+  const diff=Date.now()-meetDate.getTime();
+  const days=Math.floor(diff/86400000);
+  const hours=Math.floor((diff%86400000)/3600000);
+  const mins=Math.floor((diff%3600000)/60000);
+  const secs=Math.floor((diff%60000)/1000);
+  document.getElementById('bigDays').textContent=String(days).padStart(2,'0');
+  document.getElementById('dsSince').innerHTML=[['SAAT',hours],['DƏQ',mins],['SAN',secs]].map(([l,v])=>`<div class="cb"><span class="cn">${String(v).padStart(2,'0')}</span><div class="cl">${l}</div></div>`).join('');
+  setTimeout(updateDs,1000);
+}
+updateDs();
+
+function bdCnt(){
+  const now=new Date();
+  let nb=new Date(now.getFullYear(),birthDate.getMonth(),birthDate.getDate());
+  if(nb<=now)nb.setFullYear(now.getFullYear()+1);
+  const diff=nb-now;
+  const days=Math.floor(diff/86400000);
+  const hours=Math.floor((diff%86400000)/3600000);
+  const mins=Math.floor((diff%3600000)/60000);
+  const secs=Math.floor((diff%60000)/1000);
+  const w=document.getElementById('bdCnt');
+  if(days===0&&hours<1){w.innerHTML=`<div style="text-align:center;font-family:'Dancing Script',cursive;font-size:26px;color:#e8436a;">🎉 BUGÜN DOĞUM GÜNÜDÜR! 🎂</div>`;return;}
+  w.innerHTML=`<div style="font-family:'Cormorant Garamond',serif;font-size:12px;color:rgba(255,200,180,.55);text-align:center;letter-spacing:2px;margin-bottom:10px;text-transform:uppercase;">Növbəti doğum gününə</div><div class="cr">${[['GÜN',days],['SAAT',hours],['DƏQ',mins],['SAN',secs]].map(([l,v])=>`<div class="cb"><span class="cn">${String(v).padStart(2,'0')}</span><div class="cl">${l}</div></div>`).join('')}</div>`;
+  setTimeout(bdCnt,1000);
+}
+bdCnt();
+
+// ══ LETTER ══
+const LETTER=`Sevgilim Zeynəb,\n\nSəni hələ görmədim,\namma ürəyim səni tanıyır.\n\nInstagram-da bir "salam" ilə başladı hər şey —\no an dünya mənim üçün dayanmadı,\namma bir şey dəyişdi içimdə. 🌸\n\nDüşüncələrimdə hər yerdəsən,\ngülüşün haqqında xəyal qururam,\ngözlərinin rəngini merak edirəm...\n\nBir gün görüşəcəyik — o gün\nhəyatımın ən gözəl günü olacaq. 🌹\n\nSəni sevirəm, Zeynəb. 💕`;
+const letEl=document.getElementById('letterTxt');
+let ci=0;
+function typeLetter(){if(ci>=LETTER.length)return;const ch=LETTER[ci];if(ch==='\n')letEl.innerHTML+='<br>';else letEl.innerHTML+=ch;ci++;setTimeout(typeLetter,ci<30?90:24);}
+const obs3=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){typeLetter();obs3.unobserve(e.target);}});},{threshold:.25});
+obs3.observe(document.getElementById('c3'));
+
+// ══════════════════════════════════════════════════════
+//  COLOUR WAVE GAME — Full Implementation
+// ══════════════════════════════════════════════════════
+const wCanvas=document.getElementById('waveCanvas');
+const wCtx=wCanvas.getContext('2d');
+let WW=0,WH=0;
+const CELL=20;
+let grid=[],COLS=0,ROWS=0;
+let wMode='ripple',autoMode=false,rainMode=false,loveMode=false;
+let touchCnt=0,combo=0;
+let autoIv=null,rainIv=null;
+let hue=0;
+let ripples=[];
+
+const PALETTES={
+  warm:['#ff6b9d','#e8436a','#ff4488','#ff88aa','#ff2255','#ff99bb'],
+  gold:['#d4a843','#f5d580','#ffe066','#b8860b','#ffcc33','#ffd700'],
+  cool:['#00c8aa','#4ab8ff','#c060ff','#00e5c0','#55ccff','#dd88ff'],
+  full:['#ff6b9d','#e8436a','#d4a843','#f5d580','#00c8aa','#4ab8ff','#c060ff','#ff4400','#44ff88','#ff88ff','#00ffcc','#ffaa00'],
+};
+
+function resizeW(){
+  WW=wCanvas.parentElement.clientWidth;
+  WH=Math.round(Math.min(460,WW*.52));
+  wCanvas.width=WW;wCanvas.height=WH;
+  wCanvas.style.height=WH+'px';
+  COLS=Math.ceil(WW/CELL);ROWS=Math.ceil(WH/CELL);
+  initGrid();
+}
+
+function initGrid(){
+  grid=[];
+  for(let r=0;r<ROWS;r++){grid[r]=[];for(let c=0;c<COLS;c++)grid[r][c]={v:0,target:0,vel:0,col:'#0a0018',tcol:'#0a0018'};}
+}
+
+window.addEventListener('resize',resizeW);
+resizeW();
+
+function hslToHex(h,s,l){s/=100;l/=100;const a=s*Math.min(l,1-l);const f=n=>{const k=(n+h/30)%12;const c=l-a*Math.max(Math.min(k-3,9-k,1),-1);return Math.round(255*c).toString(16).padStart(2,'0');};return'#'+f(0)+f(8)+f(4);}
+function pickColor(){
+  if(rainMode)return hslToHex(hue%360,100,62);
+  const pal=loveMode?PALETTES.warm:PALETTES.full;
+  return pal[~~(Math.random()*pal.length)];
+}
+function rainColor(offset){return hslToHex((hue+offset)%360,100,62);}
+
+function addRipple(x,y){
+  const col=pickColor();
+  if(rainMode)hue+=15;
+  touchCnt++;combo++;
+  document.getElementById('touchCount').textContent=touchCnt;
+  document.getElementById('comboCount').textContent=combo;
+
+  if(wMode==='ripple'){
+    ripples.push({cx:x,cy:y,r:0,col,speed:2.5,str:1,life:1});
+  } else if(wMode==='firework'){
+    for(let i=0;i<10;i++){
+      const a=i*(Math.PI*2/10);
+      const fc=rainMode?rainColor(i*36):PALETTES.full[i%PALETTES.full.length];
+      ripples.push({cx:x+Math.cos(a)*25,cy:y+Math.sin(a)*25,r:0,col:fc,speed:3.2,str:.75,life:1});
+    }
+  } else if(wMode==='spiral'){
+    for(let i=0;i<14;i++){
+      const a=i*(Math.PI*2/14)+Date.now()*.003;
+      const rad=i*7;
+      const sc=rainMode?rainColor(i*25):PALETTES.full[i%PALETTES.full.length];
+      ripples.push({cx:x+Math.cos(a)*rad,cy:y+Math.sin(a)*rad,r:0,col:sc,speed:2.2,str:.6,life:1});
+    }
+  } else if(wMode==='heart'){
+    for(let t=0;t<50;t++){
+      const ang=t*(Math.PI*2/50);
+      const hx=16*Math.pow(Math.sin(ang),3);
+      const hy=-(13*Math.cos(ang)-5*Math.cos(2*ang)-2*Math.cos(3*ang)-Math.cos(4*ang));
+      const hc=rainMode?rainColor(t*7):['#e8436a','#ff6b9d','#ff2255','#d4a843','#ff88aa'][t%5];
+      ripples.push({cx:x+hx*4,cy:y+hy*4,r:0,col:hc,speed:1.8,str:.55,life:1});
+    }
+  } else if(wMode==='rain'){
+    for(let i=0;i<5;i++){
+      ripples.push({cx:x+(Math.random()-.5)*60,cy:y+(Math.random()-.5)*60,r:0,col:pickColor(),speed:2,str:.6,life:1});
+    }
+  }
+}
+
+function updateWave(){
+  // Apply ripples to grid
+  for(let i=ripples.length-1;i>=0;i--){
+    const rp=ripples[i];
+    rp.r+=rp.speed;
+    rp.life-=.013;
+    if(rp.life<=0){ripples.splice(i,1);continue;}
+    const gc=Math.round(rp.cx/CELL),gr=Math.round(rp.cy/CELL);
+    const rad=rp.r/CELL,band=2.5;
+    const ir=Math.ceil(rad+band);
+    for(let dr=-ir;dr<=ir;dr++){for(let dc=-ir;dc<=ir;dc++){
+      const rr=gr+dr,rc=gc+dc;
+      if(rr<0||rr>=ROWS||rc<0||rc>=COLS)continue;
+      const dist=Math.sqrt(dr*dr+dc*dc);
+      const diff=Math.abs(dist-rad);
+      if(diff<band){
+        const str=rp.str*(1-diff/band)*rp.life;
+        const cell=grid[rr][rc];
+        cell.vel+=str*.55;
+        cell.tcol=rp.col;
+        cell.target=Math.min(cell.target+str,1);
+      }
+    }}
+  }
+  // Physics
+  for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){
+    const cell=grid[r][c];
+    cell.vel+=(cell.target-cell.v)*.14;
+    cell.vel*=.70;
+    cell.v+=cell.vel;
+    cell.v=Math.max(0,Math.min(1,cell.v));
+    cell.target=Math.max(0,cell.target-.004);
+    if(cell.v>.015)cell.col=cell.tcol;
+    else if(cell.v<.005)cell.col='#0a0018';
+  }
+}
+
+function drawWave(){
+  wCtx.fillStyle='#060012';
+  wCtx.fillRect(0,0,WW,WH);
+
+  for(let r=0;r<ROWS;r++){for(let c=0;c<COLS;c++){
+    const cell=grid[r][c];
+    if(cell.v<.015)continue;
+    const x=c*CELL,y=r*CELL;
+    const a=Math.min(1,cell.v*1.3);
+    wCtx.globalAlpha=a;
+    const grd=wCtx.createRadialGradient(x+CELL/2,y+CELL/2,0,x+CELL/2,y+CELL/2,CELL*.8);
+    grd.addColorStop(0,cell.col);
+    grd.addColorStop(.7,cell.col);
+    grd.addColorStop(1,'rgba(0,0,0,0)');
+    wCtx.fillStyle=grd;
+    wCtx.beginPath();
+    wCtx.roundRect(x+1,y+1,CELL-2,CELL-2,5);
+    wCtx.fill();
+    wCtx.globalAlpha=1;
+  }}
+
+  // Ripple outlines
+  for(const rp of ripples){
+    wCtx.beginPath();
+    wCtx.arc(rp.cx,rp.cy,rp.r,0,Math.PI*2);
+    wCtx.strokeStyle=rp.col;
+    wCtx.lineWidth=1.5;
+    wCtx.globalAlpha=rp.life*.35;
+    wCtx.stroke();
+    wCtx.globalAlpha=1;
+  }
+
+  // Floating particles
+  for(let i=0;i<wParticles.length;i++){
+    const p=wParticles[i];
+    p.x+=p.vx;p.y+=p.vy;p.vy+=.05;p.life-=.018;
+    if(p.life<=0){wParticles.splice(i,1);i--;continue;}
+    wCtx.save();wCtx.globalAlpha=p.life*.8;
+    wCtx.beginPath();wCtx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    wCtx.fillStyle=p.col;wCtx.fill();wCtx.restore();
+  }
+}
+
+let wParticles=[];
+function addWParticles(x,y,col){
+  for(let i=0;i<6;i++){
+    const a=Math.random()*Math.PI*2,sp=.5+Math.random()*2.5;
+    wParticles.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-1.5,r:2+Math.random()*3,col,life:1});
+  }
+}
+
+function waveLoop(){updateWave();drawWave();requestAnimationFrame(waveLoop);}
+waveLoop();
+
+// Input
+function getWPos(e){
+  const rect=wCanvas.getBoundingClientRect();
+  const src=e.touches?e.touches[0]:e;
+  return{x:src.clientX-rect.left,y:src.clientY-rect.top};
+}
+let wDown=false;
+wCanvas.addEventListener('mousedown',e=>{wDown=true;const p=getWPos(e);addRipple(p.x,p.y);addWParticles(p.x,p.y,pickColor());});
+wCanvas.addEventListener('mousemove',e=>{if(!wDown)return;const p=getWPos(e);addRipple(p.x,p.y);});
+wCanvas.addEventListener('mouseup',()=>{wDown=false;combo=0;document.getElementById('comboCount').textContent=0;});
+wCanvas.addEventListener('touchstart',e=>{e.preventDefault();const p=getWPos(e);addRipple(p.x,p.y);addWParticles(p.x,p.y,pickColor());},{passive:false});
+wCanvas.addEventListener('touchmove',e=>{e.preventDefault();const p=getWPos(e);addRipple(p.x,p.y);},{passive:false});
+wCanvas.addEventListener('touchend',()=>{combo=0;document.getElementById('comboCount').textContent=0;});
+
+// Buttons
+document.getElementById('waveMode').onchange=e=>wMode=e.target.value;
+document.getElementById('clearBtn').onclick=()=>{initGrid();ripples=[];wParticles=[];combo=0;document.getElementById('comboCount').textContent=0;};
+
+const autoBtn=document.getElementById('autoBtn');
+autoBtn.onclick=function(){
+  autoMode=!autoMode;
+  autoBtn.classList.toggle('abtn',autoMode);
+  if(autoMode){autoIv=setInterval(()=>addRipple(Math.random()*WW,Math.random()*WH),350);}
+  else{clearInterval(autoIv);}
+};
+
+const rbBtn=document.getElementById('rainbowBtn');
+rbBtn.onclick=function(){rainMode=!rainMode;rbBtn.classList.toggle('abtn',rainMode);};
+
+const lvBtn=document.getElementById('loveBtn');
+lvBtn.onclick=function(){
+  loveMode=!loveMode;lvBtn.classList.toggle('abtn',loveMode);
+  if(loveMode){
+    // spawn hearts across screen
+    for(let i=0;i<6;i++){
+      setTimeout(()=>{
+        const ox=wCanvas.getBoundingClientRect().left;
+        addRipple(Math.random()*WW,Math.random()*WH);
+      },i*200);
+    }
+  }
+};
+</script>
+</body>
+</html>
